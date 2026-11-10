@@ -57,20 +57,14 @@ hl.window_rule({
 	size = "1100 700",
 })
 
-hl.window_rule({
-	name = "float-1120x700-music",
-	match = { class = "io.github.gloridust.YetEaseMusic" },
-	float = true,
-	center = true,
-	size = "1120 700",
-})
-
 -- 截图工具: 自己会全屏, 别让它进平铺 (开/关时会挤动其它窗口)
 hl.window_rule({
 	name = "mark-shot",
 	match = { class = "mark-shot" },
 	float = true,
-	pin = true,
+	-- 浮动窗口映射时会被塞进工作区(底部 waybar 预留 42px), 变成 y=-42 整体上抬;
+	-- move 规则会被这一步覆盖, 改用 fullscreen (不受预留区约束; 与 pin 互斥, 故去掉 pin)
+	fullscreen = true,
 	no_anim = true,
 	no_shadow = true,
 	no_blur = true,
