@@ -17,6 +17,7 @@ wrangler = "latest"
 
 [settings]
 minimum_release_age = "0s"
+versions_host_exclude = ["*/*"]
 
 [settings.upgrade]
 prune_after = "0s"

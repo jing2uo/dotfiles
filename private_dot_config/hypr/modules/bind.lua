@@ -89,7 +89,11 @@ hl.bind(mainMod .. " + SHIFT + M", move_workspace_to("-1"))
 -- Move (mainMod + JLIK) / resize (mainMod + SHIFT + JLIK) windows
 for key, d in pairs({ J = { -1, 0 }, L = { 1, 0 }, I = { 0, -1 }, K = { 0, 1 } }) do
 	local x, y = d[1], d[2]
-	hl.bind(mainMod .. " + " .. key, hl.dsp.window.move({ x = x * 20, y = y * 20, relative = true }), { repeating = true })
+	hl.bind(
+		mainMod .. " + " .. key,
+		hl.dsp.window.move({ x = x * 20, y = y * 20, relative = true }),
+		{ repeating = true }
+	)
 	hl.bind(
 		mainMod .. " + SHIFT + " .. key,
 		hl.dsp.window.resize({ x = x * 10, y = y * 10, relative = true }),

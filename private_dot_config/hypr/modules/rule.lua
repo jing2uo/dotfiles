@@ -57,6 +57,14 @@ hl.window_rule({
 	size = "1100 700",
 })
 
+-- Wine 虚拟桌面 (cellar 的 explorer /desktop=...): 浮动、保持自身尺寸.
+hl.window_rule({
+	name = "wine-desktop",
+	match = { class = "explorer.exe", title = ".* - Wine (桌面|desktop)" },
+	float = true,
+	center = true,
+})
+
 -- 截图工具: 自己会全屏, 别让它进平铺 (开/关时会挤动其它窗口)
 hl.window_rule({
 	name = "mark-shot",
