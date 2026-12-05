@@ -103,4 +103,5 @@
   "[jsonc]": {
     "editor.defaultFormatter": "vscode.json-language-features"
   },
+  "update.mode": "none",
 }

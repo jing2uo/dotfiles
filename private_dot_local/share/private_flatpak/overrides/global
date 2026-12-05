@@ -1,5 +1,5 @@
 [Context]
-filesystems=xdg-download:rw
+filesystems=xdg-download;
 
 [Environment]
 LANG=zh_CN.UTF-8

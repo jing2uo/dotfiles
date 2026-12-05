@@ -1,0 +1,14 @@
+# Shared login environment: POSIX sh only.
+# Read by: bash login shells, ~/.config/uwsm/env (-> systemd user env -> whole
+# Hyprland session, so agents' non-interactive bash inherits it), and ~/.zshrc.
+
+# User binaries (mise itself lives in ~/.local/bin)
+export PATH="$HOME/.local/bin:$PATH"
+# mise shims: tools work in any shell, including non-interactive bash used by agents
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+# mise
+export MISE_PRERELEASES=1
+
+# podman
+export REGISTRY_AUTH_FILE="$HOME/.config/containers/auth.json"

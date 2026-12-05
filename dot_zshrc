@@ -1,5 +1,9 @@
 typeset -U path fpath
 
+# Shared env with bash (PATH, mise shims, MISE_*, ...)
+[[ -r ~/.profile ]] && emulate sh -c '. ~/.profile'
+path=($path)  # -U only dedupes array assignments; .profile sets the PATH scalar
+
 zstyle ':zim:zmodule' use 'degit'
 
 ZIM_HOME=${HOME}/.config/zim
@@ -16,7 +20,6 @@ if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZDOTDIR:-${HOME}}/.zimrc ]]; then
 fi
 
 WORDCHARS=${WORDCHARS/\//}
-path=(${HOME}/.local/bin $path)
 ZIM_COMP=${ZIM_HOME}/completions
 # 不 export, 避免子进程 bash 继承后写入 zsh 历史文件
 HISTFILE=${ZIM_HOME}/zsh_history
@@ -79,11 +82,10 @@ alias zz="zimfw clean && zimfw install && zimfw build -v"
 source ${ZIM_HOME}/init.zsh
 
 
-# mise
+# mise: 环境变量和 shims 在 ~/.profile; 这里只加交互式 hook (目录切换时更新 PATH/env)
 # mise 安装的应用, 配置需放在 mise activate 之后
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
-  export MISE_PRERELEASES=1
 fi
 
 # atuin, save history
@@ -92,9 +94,6 @@ if command -v atuin >/dev/null 2>&1; then
   eval "$(atuin init zsh)"
   bindkey '^r' atuin-search  # Ctrl+R 搜索历史
 fi
-
-# podman
-export REGISTRY_AUTH_FILE=$HOME/.config/containers/auth.json
 
 # starship
 if command -v starship >/dev/null 2>&1; then

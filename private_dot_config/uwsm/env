@@ -3,9 +3,9 @@
 # Was: ~/.config/hypr/modules/env.lua. XDG_SESSION_TYPE / XDG_SESSION_DESKTOP /
 # XDG_CURRENT_DESKTOP are set by uwsm itself.
 
-# User binaries (mise lives in ~/.local/bin). Without this, programs started
-# by Hyprland (exec_cmd, binds, launchers) only see the system PATH.
-export PATH="$HOME/.local/bin:$PATH"
+# PATH (~/.local/bin + mise shims), MISE_*, etc. live in ~/.profile, which uwsm
+# itself sources right before this file (/usr/libexec/uwsm/prepare-env.sh).
+# Don't source it again here, or PATH gets duplicated.
 
 export XMODIFIERS=@im=fcitx
 
