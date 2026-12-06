@@ -6,7 +6,7 @@
   "modules-right": [
     "network",
     "battery",
-    "clock",
+    "custom/calendar",
     "pulseaudio",
     "custom/swaync",
     "tray"
@@ -34,26 +34,13 @@
     "icon-size": 24,
     "spacing": 10
   },
-  "clock": {
-    "format": "  {:%m-%d %H:%M}",
-    "locale": "C",
-    "calendar": {
-      "format": {
-        "months": "<span color='#ffead3'><b>{}</b></span>",
-        "days": "<span color='#ecc6d9'><b>{}</b></span>",
-        "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
-        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
-      },
-      "mode": "month",
-      "mode-mon-col": 1,
-      "on-scroll": 1
-    },
-    "actions": {
-      "on-scroll-up": "shift_down",
-      "on-scroll-down": "shift_up"
-    },
-    "tooltip-format": "<span color='#cdd6f4' font='monospace 16'><tt><small>{calendar}</small></tt></span>"
+  "custom/calendar": {
+    "exec": "~/.config/waybar/scripts/calendar.py",
+    "return-type": "json",
+    "restart-interval": 5,
+    "on-scroll-up": "~/.config/waybar/scripts/calendar.py prev",
+    "on-scroll-down": "~/.config/waybar/scripts/calendar.py next",
+    "on-click": "~/.config/waybar/scripts/calendar.py reset"
   },
   "pulseaudio": {
     "format": "{icon}",

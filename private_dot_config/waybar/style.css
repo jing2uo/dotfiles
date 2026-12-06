@@ -16,7 +16,7 @@ window#waybar {
 }
 
 #workspaces button,
-#clock,
+#custom-calendar,
 #network,
 #pulseaudio,
 #tray,
@@ -70,7 +70,7 @@ window#waybar.empty #window {
   color: #4f8cca;
 }
 
-#clock {
+#custom-calendar {
   color: #76aec8;
 }
 
